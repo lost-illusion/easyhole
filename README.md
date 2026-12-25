@@ -229,7 +229,7 @@ docker compose ps            # all 3 services should be 'running' (wg-easy 'heal
 sudo ./awg-params.sh         # fill all AmneziaWG obfuscation params
 ```
 
-> **Always run `./build.sh` before `docker compose up -d`.** The script clones `wg-easy/` (which compose uses as a build context), runs `git fetch`, and warns if your pinned `WG_EASY_TAG` is behind the latest upstream stable release. Running `docker compose up -d --build` directly will fail on first install (no `wg-easy/` directory) and skips the upstream-version check.
+> **Run `./build.sh` before `docker compose up -d` and after changing or rolling back `WG_EASY_TAG`.** The script checks out the selected upstream source and regenerates the Dockerfile with the pinned Node image. For a fresh install or a changed upstream revision, use `./build.sh` to prepare the build context.
 
 ### First connection
 
