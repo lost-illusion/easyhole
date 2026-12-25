@@ -57,3 +57,4 @@ docker-compose.override.yml
 # Backup files
 *.bak
 *.backup
+.wg-easy.Dockerfile

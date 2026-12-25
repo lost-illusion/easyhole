@@ -56,7 +56,7 @@ services:
       - dns-server
     build:
       context: ./wg-easy
-      dockerfile: Dockerfile
+      dockerfile: ../.wg-easy.Dockerfile
     # The image's default check only sees standard WireGuard interfaces.
     healthcheck:
       test:

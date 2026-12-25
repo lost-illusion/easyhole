@@ -136,6 +136,22 @@ fi
 echo "Checking out $WG_EASY_TAG..."
 git checkout "$WG_EASY_TAG"
 
+# Build from a generated copy so the upstream checkout remains clean.
+NODE_IMAGE='node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f'
+node_pattern='^FROM (docker.io/library/)?node:[^[:space:]]+'
+alpine_pattern='^FROM (docker.io/library/)?node:[^[:space:]@]+-alpine[^[:space:]@]*(@sha256:[0-9a-f]{64})?'
+node_count=$(grep -Ec "$node_pattern" Dockerfile || true)
+alpine_count=$(grep -Ec "$alpine_pattern" Dockerfile || true)
+if [ "$node_count" -eq 0 ] || [ "$node_count" -ne "$alpine_count" ]; then
+    echo "ERROR: review the Node base images in the selected wg-easy Dockerfile."
+    exit 1
+fi
+patched_dockerfile=$(mktemp ../.wg-easy.Dockerfile.XXXXXXXX)
+trap 'rm -f "$patched_dockerfile"' EXIT
+sed -E "s~${alpine_pattern}~FROM ${NODE_IMAGE}~" Dockerfile > "$patched_dockerfile"
+mv "$patched_dockerfile" ../.wg-easy.Dockerfile
+trap - EXIT
+
 # Go back to parent directory
 cd ..
 
