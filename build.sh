@@ -90,7 +90,7 @@ if [ -z "${INIT_HOST:-}" ]; then
 fi
 
 # Default tag if not specified
-WG_EASY_TAG=${WG_EASY_TAG:-1c8188d4a6a453580d767fb0be918843d648141d}
+WG_EASY_TAG=${WG_EASY_TAG:-v15.5.0}
 
 echo "Building wg-easy from tag/commit: $WG_EASY_TAG"
 

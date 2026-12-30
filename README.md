@@ -96,7 +96,7 @@ The `.env` file is split into runtime values (always honored) and **first-boot i
 
 | Variable                | What it controls                                                 | Type        |
 | ----------------------- | ---------------------------------------------------------------- | ----------- |
-| `WG_EASY_TAG`           | wg-easy git tag/commit to build                                  | runtime     |
+| `WG_EASY_TAG`           | wg-easy Git tag or commit to build (default `v15.5.0`)            | build       |
 | `SERVERPORT`            | Public UDP port for WireGuard (host **and** in-container listen) | runtime     |
 | `WGUI_PORT`             | Admin web UI port (bound to `127.0.0.1` on host)                 | runtime     |
 | `EXPERIMENTAL_AWG`      | Enable AmneziaWG support (auto-detects kernel module)            | runtime     |
@@ -121,9 +121,9 @@ The `.env` file is split into runtime values (always honored) and **first-boot i
 
 `EXPERIMENTAL_AWG=true` only does anything if the host kernel has the `amneziawg` module loaded — wg-easy auto-detects via `modinfo amneziawg` at startup.
 
-The default `WG_EASY_TAG` is an upstream master commit because AmneziaWG 3.1 (`HeaderProtectionKey`, `ContentPaddingAddition`, `RandomTrailers`, `DisableCookies`, timing ranges) is not in a wg-easy release yet. wg-easy v15.1.0 and older ship no AmneziaWG tools, so `EXPERIMENTAL_AWG` has no effect there. The 3.x parameters are optional: leave them unset to keep AmneziaWG 2.x clients working.
+The default wg-easy release, [`v15.5.0`](https://github.com/wg-easy/wg-easy/releases/tag/v15.5.0), includes AmneziaWG 3.1 (`HeaderProtectionKey`, `ContentPaddingAddition`, `RandomTrailers`, `DisableCookies`, and timing ranges). If your existing `.env` pins an earlier tag or commit, set `WG_EASY_TAG=v15.5.0` before rebuilding to use this release. Leave the optional 3.x parameters unset to keep AmneziaWG 2.x clients working.
 
-The stack pins wg-easy to `1c8188d4a6a453580d767fb0be918843d648141d` (2026-10-06), the AmneziaWG kernel module to `v3.1.20260906`, Pi-hole to `2026.10.0`, and Technitium to `15.6.2`. The Compose healthcheck accepts both AmneziaWG and standard WireGuard interfaces.
+The stack pins the AmneziaWG kernel module to `v3.1.20260906`, Pi-hole to `2026.10.0`, and Technitium to `15.6.2`. The Compose healthcheck accepts both AmneziaWG and standard WireGuard interfaces.
 
 Install methods:
 
